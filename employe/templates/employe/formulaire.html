@@ -1,0 +1,31 @@
+{% extends 'employe/base.html' %}
+
+{% block content %}
+  <h2 class="text-xl font-bold mb-4">Ajouter / Modifier un employé</h2>
+  <form method="POST" class="space-y-4">
+    {% csrf_token %}
+    <div>
+      {{ form.nom.label_tag }}
+      {{ form.nom }}
+    </div>
+    <div>
+      {{ form.prenom.label_tag }}
+      {{ form.prenom }}
+    </div>
+    <div>
+      {{ form.email.label_tag }}
+      {{ form.email }}
+    </div>
+    <div>
+      {{ form.poste.label_tag }}
+      {{ form.poste }}
+    </div>
+    <div>
+      {{ form.salaire.label_tag }}
+      {{ form.salaire }}
+    </div>
+    <button type="submit" class="btn btn-primary w-full">Enregistrer</button>
+    <a href="{% url 'list_employes' %}" class="btn btn-secondary w-full mt-2">Retour</a>
+  </form>
+
+{% endblock %}
